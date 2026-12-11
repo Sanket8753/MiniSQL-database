@@ -5,17 +5,18 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(minisql_core STATIC
+add_executable(minisql
+  src/main.cpp
   src/minidb.cpp
-  src/sqlexpr.cpp
   src/table.cpp
   src/database.cpp
+  src/sqlexpr.cpp
 )
 
-target_include_directories(minisql_core PRIVATE include)
+target_include_directories(minisql PRIVATE include)
 
 if (MSVC)
-  target_compile_options(minisql_core PRIVATE /W4)
+  target_compile_options(minisql PRIVATE /W4)
 else()
-  target_compile_options(minisql_core PRIVATE -Wall -Wextra -pedantic)
+  target_compile_options(minisql PRIVATE -Wall -Wextra -pedantic)
 endif()
