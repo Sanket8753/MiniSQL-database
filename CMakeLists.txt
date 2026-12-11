@@ -8,6 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(minisql_core STATIC
   src/minidb.cpp
   src/sqlexpr.cpp
+  src/table.cpp
 )
 
 target_include_directories(minisql_core PRIVATE include)
